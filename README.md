@@ -1,4 +1,5 @@
 # PhoenixDigital
+<<<<<<< HEAD
 
 A Node.js backend application that integrates with the NIBSS by Phoenix API for identity management, fintech onboarding, account operations, and fund transfers.
 
@@ -120,3 +121,6 @@ Error:
   "error": {}
 }
 ```
+=======
+PhoenixDigital is a banking system built with a configuration of a third-party API...this is just an assignment
+>>>>>>> 3d27765fffcda6b2f97a4dbc7db0c45fc66427e1
