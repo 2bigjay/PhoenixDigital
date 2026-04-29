@@ -1,0 +1,249 @@
+{
+  "info": {
+    "name": "Hexbank (NIBSS Phoenix)",
+    "description": "Postman collection for Hexbank NIBSS Phoenix API integration",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Fintech Onboarding",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/onboard",
+          "path": ["api", "auth", "onboard"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Fintech Company\",\n  \"email\": \"fintech@example.com\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/token",
+          "path": ["api", "auth", "token"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"apiKey\": \"your-api-key\",\n  \"apiSecret\": \"your-api-secret\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Create Account",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{baseUrl}}/api/account/create",
+          "path": ["api", "account", "create"]
+        },
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"kycType\": \"bvn\",\n  \"kycID\": \"12345678901\",\n  \"dob\": \"1990-01-01\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Name Enquiry",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/account/name-enquiry/:accountNumber",
+          "path": ["api", "account", "name-enquiry", ":accountNumber"]
+        },
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Get All Accounts",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/accounts",
+          "path": ["api", "accounts"]
+        },
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Account Balance",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/account/balance/:accountNumber",
+          "path": ["api", "account", "balance", ":accountNumber"]
+        },
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Fund Transfer",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{baseUrl}}/api/transfer",
+          "path": ["api", "transfer"]
+        },
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"from\": \"1234567890\",\n  \"to\": \"0987654321\",\n  \"amount\": \"1000\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Transaction Status",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/transaction/:transactionId",
+          "path": ["api", "transaction", ":transactionId"]
+        },
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Create BVN",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{baseUrl}}/api/identity/insertBvn",
+          "path": ["api", "identity", "insertBvn"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"bvn\": \"12345678901\",\n  \"firstName\": \"John\",\n  \"lastName\": \"Doe\",\n  \"dob\": \"1990-01-01\",\n  \"phone\": \"1234567890\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Create NIN",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{baseUrl}}/api/identity/insertNin",
+          "path": ["api", "identity", "insertNin"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nin\": \"12345678901\",\n  \"firstName\": \"John\",\n  \"lastName\": \"Doe\",\n  \"dob\": \"1990-01-01\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Validate BVN",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{baseUrl}}/api/identity/validateBvn",
+          "path": ["api", "identity", "validateBvn"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"bvn\": \"12345678901\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Validate NIN",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{baseUrl}}/api/identity/validateNin",
+          "path": ["api", "identity", "validateNin"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nin\": \"12345678901\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    }
+  ]
+}
