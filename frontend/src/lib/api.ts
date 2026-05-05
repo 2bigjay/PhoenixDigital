@@ -49,34 +49,29 @@ export const api = {
       fetchApi(`/auth/user/${userId}`),
   },
   identity: {
-    insertBvn: (data: { bvn: string; customerId: string }) =>
+    insertBvn: (data: { bvn: string; firstName: string; lastName: string; dob: string; phone?: string }) =>
       fetchApi("/identity/insertBvn", {
         method: "POST",
         body: JSON.stringify(data),
-        requireAuth: true,
       }),
-    insertNin: (data: { nin: string; customerId: string }) =>
+    insertNin: (data: { nin: string; firstName: string; lastName: string; dob: string }) =>
       fetchApi("/identity/insertNin", {
         method: "POST",
         body: JSON.stringify(data),
-        requireAuth: true,
       }),
     validateBvn: (data: { bvn: string }) =>
       fetchApi("/identity/validateBvn", {
         method: "POST",
         body: JSON.stringify(data),
-        requireAuth: true,
       }),
     validateNin: (data: { nin: string }) =>
       fetchApi("/identity/validateNin", {
         method: "POST",
         body: JSON.stringify(data),
-        requireAuth: true,
       }),
   },
   accounts: {
     create: (data: {
-      accountName: string;
       kycType: "bvn" | "nin";
       kycID: string;
       dob: string;
@@ -101,18 +96,18 @@ export const api = {
   },
   transfers: {
     create: (data: {
-      fromAccount: string;
-      toAccount: string;
-      amount: number;
-      narration?: string;
+      userId: string;
+      from: string;
+      to: string;
+      amount: string;
     }) =>
       fetchApi("/transfer", {
         method: "POST",
         body: JSON.stringify(data),
         requireAuth: true,
       }),
-    getAll: () =>
-      fetchApi("/transfer", {
+    getAll: (userId: string) =>
+      fetchApi(`/transfer?userId=${userId}`, {
         requireAuth: true,
       }),
     getById: (transactionId: string) =>

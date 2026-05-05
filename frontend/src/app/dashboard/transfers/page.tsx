@@ -21,13 +21,12 @@ interface Transaction {
   fromAccount: string;
   toAccount: string;
   amount: number;
-  narration?: string;
   status: string;
   createdAt: string;
 }
 
 export default function TransfersPage() {
-  const { token } = useAuth();
+  const { token, user } = useAuth();
   const [accounts, setAccounts] = useState<Customer[]>([]);
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -49,15 +48,15 @@ export default function TransfersPage() {
 
     Promise.all([
       fetch(`${API_BASE}/api/accounts`, { headers: { Authorization: `Bearer ${token!}` } }).then((r) => r.json()),
-      fetch(`${API_BASE}/api/transfer`, { headers: { Authorization: `Bearer ${token!}` } }).then((r) => r.json()),
+      fetch(`${API_BASE}/api/transfer?userId=${user?.userId}`, { headers: { Authorization: `Bearer ${token!}` } }).then((r) => r.json()),
     ])
       .then(([accountsData, transactionsData]) => {
         if (accountsData.success) setAccounts(accountsData.data?.accounts || []);
-        if (transactionsData.success) setTransactions(transactionsData.data?.transactions || []);
+        if (transactionsData.success) setTransactions(transactionsData.data || []);
       })
       .catch(() => setError("Failed to load data"))
       .finally(() => setIsLoading(false));
-  }, [token]);
+  }, [token, user?.userId]);
 
   useEffect(() => {
     if (accounts.length > 0 && !formData.fromAccount) {
@@ -100,10 +99,10 @@ export default function TransfersPage() {
           Authorization: `Bearer ${token!}`,
         },
         body: JSON.stringify({
-          fromAccount: formData.fromAccount,
-          toAccount: formData.toAccount,
-          amount: parseFloat(formData.amount),
-          narration: formData.narration || undefined,
+          userId: user?.userId,
+          from: formData.fromAccount,
+          to: formData.toAccount,
+          amount: formData.amount,
         }),
       });
 

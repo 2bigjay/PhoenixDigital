@@ -49,7 +49,7 @@ export default function DashboardPage() {
           fetch(`${API_BASE}/api/accounts`, {
             headers: { Authorization: `Bearer ${token}` },
           }),
-          fetch(`${API_BASE}/api/transfer`, {
+          fetch(`${API_BASE}/api/transfer?userId=${user?.userId}`, {
             headers: { Authorization: `Bearer ${token}` },
           }),
         ]);
@@ -61,7 +61,7 @@ export default function DashboardPage() {
 
         if (transactionsRes.ok) {
           const data = await transactionsRes.json();
-          setTransactions(data.data?.transactions || []);
+          setTransactions(data.data || []);
         }
       } catch {
         setError("Failed to load dashboard data");
@@ -71,7 +71,7 @@ export default function DashboardPage() {
     }
 
     fetchData();
-  }, [token]);
+  }, [token, user?.userId]);
 
   const totalBalance = 0;
 
