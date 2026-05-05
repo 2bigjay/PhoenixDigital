@@ -84,6 +84,13 @@ const validateBvn = async (req, res) => {
       });
     }
 
+    if (!req.user?.userId) {
+      return res.status(401).json({
+        success: false,
+        message: 'Authentication error: userId not found in token',
+      });
+    }
+
     // Pass userId to track verification in local DB
     const data = await identityService.validateBvn(bvn, req.user.userId);
     res.status(200).json({
@@ -108,6 +115,13 @@ const validateNin = async (req, res) => {
       return res.status(400).json({
         success: false,
         message: 'NIN is required',
+      });
+    }
+
+    if (!req.user?.userId) {
+      return res.status(401).json({
+        success: false,
+        message: 'Authentication error: userId not found in token',
       });
     }
 

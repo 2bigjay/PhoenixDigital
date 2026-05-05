@@ -1,22 +1,15 @@
-// Import Joi for request validation
 const Joi = require('joi');
-// Import transfer service functions
 const transferService = require('../services/transfer.service');
-// Import User model to fetch authenticated user
-const User = require('../models/user.model');
 
-// Validation schema for transfer initiation
 const transferSchema = Joi.object({
-  fromAccount: Joi.string().pattern(/^\d{10}$/).required(),
-  toAccount: Joi.string().pattern(/^\d{10}$/).required(),
-  amount: Joi.number().positive().required(),
-  narration: Joi.string().optional(),
+  userId: Joi.string().required(),
+  from: Joi.string().pattern(/^\d{10}$/).required(),
+  to: Joi.string().pattern(/^\d{10}$/).required(),
+  amount: Joi.string().pattern(/^\d+$/).required(),
 });
 
-// Initiate a transfer between two accounts
 const transfer = async (req, res) => {
   try {
-    // Validate request body
     const { error, value } = transferSchema.validate(req.body);
     if (error) {
       return res.status(400).json({
@@ -25,23 +18,12 @@ const transfer = async (req, res) => {
       });
     }
 
-    // Get authenticated user from request
-    const user = await User.findById(req.user.userId);
-    
-    // Process transfer with NIBSS and save transaction locally
-    const data = await transferService.transfer(
-      value.fromAccount,
-      value.toAccount,
-      value.amount,
-      value.narration,
-      user
-    );
+    const data = await transferService.transfer(value.userId, value.from, value.to, value.amount);
     res.status(200).json({
       success: true,
       data,
     });
   } catch (err) {
-    // Handle specific errors like insufficient funds
     const status = err.response?.status || 500;
     const message = err.message === 'Insufficient funds' 
       ? 'Insufficient funds' 
@@ -54,7 +36,6 @@ const transfer = async (req, res) => {
   }
 };
 
-// Get transaction status by transaction ID
 const getTransactionStatus = async (req, res) => {
   try {
     const { transactionId } = req.params;
@@ -65,7 +46,6 @@ const getTransactionStatus = async (req, res) => {
       });
     }
 
-    // Check local database first, then NIBSS if not found
     const data = await transferService.getTransactionStatus(transactionId);
     res.status(200).json({
       success: true,
@@ -81,21 +61,23 @@ const getTransactionStatus = async (req, res) => {
   }
 };
 
-// Get all transactions for the authenticated user
 const getTransactions = async (req, res) => {
   try {
-    // Get authenticated user from request
-    const user = await User.findById(req.user.userId);
-    
-    // Fetch transactions from local database (or NIBSS if not found locally)
-    const data = await transferService.getTransactions(user);
+    const { userId } = req.query;
+    if (!userId) {
+      return res.status(400).json({
+        success: false,
+        message: 'userId is required',
+      });
+    }
+
+    const data = await transferService.getTransactions(userId);
     res.status(200).json({
       success: true,
       data,
     });
   } catch (err) {
-    const status = err.response?.status || 500;
-    res.status(status).json({
+    res.status(500).json({
       success: false,
       message: err.message,
       error: err.response?.data || {},
@@ -103,7 +85,6 @@ const getTransactions = async (req, res) => {
   }
 };
 
-// Export controller functions
 module.exports = {
   transfer,
   getTransactionStatus,

@@ -15,7 +15,7 @@ connectDB().then(async () => {
   // Load the NIBSS API token from database (if exists and not expired)
   await loadTokenFromDB();
   // Start Express server
-  app.listen(PORT, () => {
+  app.listen(PORT, '0.0.0.0', () => {
     console.log(`Server running on port ${PORT}`);
   });
 });

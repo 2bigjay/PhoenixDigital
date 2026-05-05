@@ -10,7 +10,7 @@ const createAccountSchema = Joi.object({
   kycType: Joi.string().valid('bvn', 'nin').required(),
   kycID: Joi.string().pattern(/^\d{11}$/).required(),
   dob: Joi.string().pattern(/^\d{4}-\d{2}-\d{2}$/).required(),
-});
+}).unknown(true);
 
 // Validation schema for account number (10 digits)
 const nameEnquirySchema = Joi.object({
